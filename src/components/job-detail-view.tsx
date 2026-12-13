@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowLeft, Check, ExternalLink, FolderGit2, Pencil, Rocket, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, FolderGit2, Pencil, Rocket, Sparkles, Trash2, Zap } from "lucide-react";
 import { useState } from "react";
 import { getDb } from "@/lib/db";
 import { deleteJob, jobInputSchema, quickMatch } from "@/lib/jobs";
@@ -159,8 +159,11 @@ function JobDetail({ job }: { job: Job }) {
                 Upload your CV
               </Link>
             )}
-            <Link href={`/analyzer?job=${job.id}`} className={buttonClass("primary", "mt-5 w-full")}>
-              <Sparkles className="size-4" /> Analyze with AI
+            <Link href={`/prepare?job=${job.id}`} className={buttonClass("primary", "mt-5 w-full")}>
+              <Zap className="size-4" /> Prepare with one prompt
+            </Link>
+            <Link href={`/analyzer?job=${job.id}`} className={buttonClass("secondary", "mt-2 w-full")}>
+              <Sparkles className="size-4" /> Step by step: analyze
             </Link>
             <Link href={`/projects?job=${job.id}`} className={buttonClass("secondary", "mt-2 w-full")}>
               <FolderGit2 className="size-4" /> Project ideas

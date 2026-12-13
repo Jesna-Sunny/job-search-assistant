@@ -72,7 +72,7 @@ function NewJobForm() {
               setDuplicateId(res.id);
               return;
             }
-            router.push(`/saved-jobs/view?id=${res.id}`);
+            router.push(`/prepare?job=${res.id}`);
           }}
         />
       </Card>

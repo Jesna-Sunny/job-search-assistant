@@ -2,7 +2,7 @@ import type { CvDoc } from "@/lib/optimize";
 
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mb-2 mt-5 border-b border-accent/40 pb-1 text-xs font-bold uppercase tracking-wider text-accent">
+    <h3 className="mb-2 mt-5 border-b border-[#4a2e9e]/40 pb-1 text-xs font-bold uppercase tracking-wider text-[#4a2e9e]">
       {children}
     </h3>
   );
@@ -12,7 +12,7 @@ function Entry({ head, meta, description, bullets }: { head: string; meta: strin
   return (
     <div className="mb-3">
       <p className="font-semibold">{head}</p>
-      {meta && <p className="text-xs text-muted">{meta}</p>}
+      {meta && <p className="text-xs text-[#595966]">{meta}</p>}
       {description && <p className="mt-1">{description}</p>}
       {bullets.length > 0 && (
         <ul className="mt-1 list-disc space-y-0.5 pl-5">

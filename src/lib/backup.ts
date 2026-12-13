@@ -78,6 +78,7 @@ const backupSchema = z.object({
         .optional(),
       meta: projectMetaSchema.optional(),
       acceptedIssues: z.array(z.string().max(1000)).max(200).optional(),
+      builtAt: iso.optional(),
       repoUrl: z.string().max(2000).optional(),
       github: z
         .object({

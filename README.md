@@ -25,7 +25,29 @@ Shown with a made-up test CV.
 | 5 | Portfolio project generator | Done |
 | 6 | GitHub integration (approve every commit) | Done |
 | 7 | Application tracker & final review | Done |
-| 8 | Testing & Vercel deployment | Tested; not deployed yet |
+| 8 | Testing & deployment | Done (deployed on Netlify) |
+| + | One-click prepare: one prompt does analysis, CV and project ideas | Done |
+
+## One-click prepare
+
+When you save a job (pasted or from the Chrome extension), the app opens **Prepare application**:
+
+1. Click **Copy prompt & open Claude**, paste in Claude and send.
+2. Copy Claude's whole reply and paste it into the app. It starts by itself.
+
+That single reply contains the job analysis, a CV rewritten for the job and portfolio
+project ideas for your missing skills. The app then:
+
+- checks every skill, number and employer against your original CV, confirmed skills and
+  projects you have marked as built;
+- removes unsupported skills and lines automatically and lists what it removed;
+- stops for your review if something bigger looks invented (for example an unknown employer);
+- saves the analysis, the optimized CV (PDF/DOCX) and the project ideas, and moves the job to
+  *CV Optimized*.
+
+Your original CV is never changed. On a project's page, **I've built this project** adds it to
+future optimized CVs, only under *Projects*, never as work experience. Nothing is ever submitted
+to an employer for you. The step-by-step flow is still available on each job's page.
 
 ## Chrome extension
 
@@ -40,7 +62,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Deploy (free, Vercel Hobby plan)
+## Deploy (free: Netlify or Vercel)
 
 The app needs no environment variables, database or API keys. Everything is stored in
 the visitor's browser.
@@ -50,6 +72,9 @@ the visitor's browser.
 3. Open the `https://<project>.vercel.app` URL. Data saved on `localhost` doesn't move
    automatically: use **Settings → Download backup** locally and restore it on the live site.
 4. In the Chrome extension's settings, change the app URL to the live address.
+
+On Netlify: **Add new site → Import an existing project**, pick this repository and keep the
+detected Next.js settings.
 
 Every push to `main` then redeploys automatically. Search engines are asked not to index the site.
 

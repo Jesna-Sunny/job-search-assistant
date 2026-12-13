@@ -103,6 +103,8 @@ export interface Project {
   idea?: ProjectIdeaData;
   files?: { path: string; content: string }[];
   meta?: { summary: string; run_command: string; test_command: string; cv_bullets: string[] };
+  /** Set when the user confirms they have built the project themselves; only then can it appear on a CV. */
+  builtAt?: string;
   /** Check results the user confirmed as fine (for example a harmless example password). */
   acceptedIssues?: string[];
   repoUrl?: string;

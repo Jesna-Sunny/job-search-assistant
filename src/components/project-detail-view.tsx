@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   Check,
+  CheckCircle2,
   ClipboardCopy,
   Download,
   FileCode2,
@@ -586,7 +587,6 @@ function Command({ label, cmd }: { label: string; cmd: string }) {
 function SkillsAfterBuilding({ project, skills }: { project: Project; skills: string[] }) {
   const confirmed = new Set(skills.map((s) => s.toLowerCase()));
   const pending = (project.idea?.skills ?? []).filter((s) => !confirmed.has((findSkillDef(s)?.name ?? s).toLowerCase()));
-  if (!pending.length) return null;
 
   async function confirm(name: string) {
     if (
@@ -598,20 +598,48 @@ function SkillsAfterBuilding({ project, skills }: { project: Project; skills: st
     await getDb().skills.put({ name: findSkillDef(name)?.name ?? name.slice(0, 60), source: "user", addedAt: new Date().toISOString() });
   }
 
+  async function markBuilt() {
+    if (
+      !window.confirm(
+        `Mark "${project.title}" as built?\n\nOnly do this if you have built and run it yourself and can explain the code. It will then be added to future optimized CVs, under Projects (never as work experience).`,
+      )
+    )
+      return;
+    await getDb().projects.update(project.id, { builtAt: new Date().toISOString() });
+  }
+
   return (
     <Card>
-      <CardTitle hint="Confirmed skills can be used when optimizing your CV. Confirm a skill only after you've really used it in this project.">
-        After you&apos;ve built it
-      </CardTitle>
-      <ul className="flex flex-wrap gap-2">
-        {pending.map((s) => (
-          <li key={s}>
-            <Button variant="secondary" onClick={() => confirm(s)}>
-              I built it and can explain {s}
-            </Button>
-          </li>
-        ))}
-      </ul>
+      <CardTitle hint="Only projects you've really built are added to your CV, and only under Projects.">After you&apos;ve built it</CardTitle>
+      {project.builtAt ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-success/10 px-4 py-3 text-sm text-success">
+          <span className="flex items-center gap-2">
+            <CheckCircle2 className="size-4" /> Marked as built on {new Date(project.builtAt).toLocaleDateString()}. Included in future
+            optimized CVs.
+          </span>
+          <Button variant="ghost" onClick={() => getDb().projects.update(project.id, { builtAt: undefined })}>
+            Undo
+          </Button>
+        </div>
+      ) : (
+        <Button onClick={markBuilt}>
+          <CheckCircle2 className="size-4" /> I&apos;ve built this project
+        </Button>
+      )}
+      {pending.length > 0 && (
+        <>
+          <p className="mb-2 mt-4 text-sm text-muted">Skills you can now confirm (only the ones you really used):</p>
+          <ul className="flex flex-wrap gap-2">
+            {pending.map((s) => (
+              <li key={s}>
+                <Button variant="secondary" onClick={() => confirm(s)}>
+                  I built it and can explain {s}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </Card>
   );
 }

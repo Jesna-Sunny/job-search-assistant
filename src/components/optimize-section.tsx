@@ -39,6 +39,8 @@ import { Badge, Button, buttonClass, Card, CardTitle } from "./ui";
 import { ScoreCard } from "./score-card";
 import { CvPreview } from "./cv-preview";
 import { downloadCv } from "@/lib/export/download";
+import { factsText } from "@/lib/prepare";
+import { useBuiltProjectsText } from "./use-built-projects";
 
 export function OptimizeSection({
   job,
@@ -126,6 +128,7 @@ function OptimizeSteps({
   onParsed: (a: OptimizeAnswer) => void;
   onCancel?: () => void;
 }) {
+  const built = useBuiltProjectsText();
   const prompt = useMemo(
     () =>
       buildOptimizePrompt({
@@ -135,8 +138,9 @@ function OptimizeSteps({
         cvText: cv.text,
         confirmedSkills: skills,
         analysis,
+        builtProjects: built,
       }),
-    [job, cv.text, skills, analysis],
+    [job, cv.text, skills, analysis, built],
   );
   const [copied, setCopied] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
@@ -250,7 +254,7 @@ function issuePlace(cv: CvDoc, path: Issue["path"]): string {
   }
 }
 
-function Review({
+export function Review({
   job,
   cv,
   skills,
@@ -272,7 +276,9 @@ function Review({
   const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const issues = useMemo(() => checkCvFacts(doc, cv.text, skills, accepted), [doc, cv.text, skills, accepted]);
+  const built = useBuiltProjectsText();
+  const facts = useMemo(() => factsText(cv.text, built), [cv.text, built]);
+  const issues = useMemo(() => checkCvFacts(doc, facts, skills, accepted), [doc, facts, skills, accepted]);
   const text = useMemo(() => cvDocToText(doc), [doc]);
   const original = useMemo(() => scoreCv(analysis.requirements, analysis.checks, cv.text), [analysis, cv.text]);
   const optimized = useMemo(() => scoreCv(analysis.requirements, analysis.checks, text), [analysis, text]);

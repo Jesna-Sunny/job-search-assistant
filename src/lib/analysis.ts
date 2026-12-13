@@ -57,7 +57,7 @@ export const analysisSchema = z.object({
 
 export type AnalysisData = z.infer<typeof analysisSchema>;
 
-const EXAMPLE_JSON = `{
+export const ANALYSIS_EXAMPLE = `{
   "requirements": {
     "required_skills": [], "preferred_skills": [], "programming_languages": [],
     "frameworks": [], "tools": [], "education": [], "experience": [],
@@ -95,7 +95,7 @@ RULES
 7. Reply with ONLY one JSON object in a \`\`\`json code block, in exactly this format:
 
 \`\`\`json
-${EXAMPLE_JSON}
+${ANALYSIS_EXAMPLE}
 \`\`\`
 
 JOB: ${p.jobTitle} at ${p.company}
