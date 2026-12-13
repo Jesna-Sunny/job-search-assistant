@@ -1,0 +1,98 @@
+// Core data model. Everything is stored locally in the browser (IndexedDB).
+
+export const APPLICATION_STATUSES = [
+  "Saved",
+  "Analyzing",
+  "CV Optimized",
+  "Project In Progress",
+  "Ready to Apply",
+  "Applied",
+  "Interview",
+  "Rejected",
+  "Offer Received",
+] as const;
+
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+
+/** Statuses that mean an application was actually submitted by the user. */
+export const SUBMITTED_STATUSES: ApplicationStatus[] = [
+  "Applied",
+  "Interview",
+  "Rejected",
+  "Offer Received",
+];
+
+export type JobSource = "manual" | "extension" | "jobtech";
+
+export interface Job {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  description: string;
+  jobUrl: string;
+  applicationUrl: string;
+  source: JobSource;
+  status: ApplicationStatus;
+  notes: string;
+  createdAt: string; // ISO
+  updatedAt: string; // ISO
+  appliedAt?: string; // ISO, set when status first becomes "Applied"
+}
+
+/** The original CV the user uploaded. Never modified after upload except by an explicit re-upload. */
+export interface OriginalCV {
+  id: "original"; // single record
+  fileName: string;
+  mimeType: string;
+  size: number;
+  file: Blob; // original bytes, kept unchanged
+  text: string; // extracted text, user-reviewable
+  uploadedAt: string;
+  textEditedAt?: string;
+}
+
+export interface CVVersion {
+  id: string;
+  jobId: string;
+  kind: "optimized";
+  content: string; // markdown-ish plain text
+  createdAt: string;
+}
+
+export interface ConfirmedSkill {
+  name: string; // primary key, canonical display name
+  source: "cv" | "user"; // detected in CV, or confirmed manually by the user
+  addedAt: string;
+}
+
+export interface Project {
+  id: string;
+  jobId?: string;
+  title: string;
+  status: "suggested" | "approved" | "generated" | "committed";
+  repoUrl?: string;
+  createdAt: string;
+}
+
+export interface Settings {
+  id: "settings";
+  name: string;
+  targetTitles: string[];
+  targetLocations: string[];
+}
+
+export const DEFAULT_TARGET_TITLES = [
+  "Junior Software Engineer",
+  "Junior Software Developer",
+  "Python Developer",
+  "Full-Stack Developer",
+  "Frontend Developer",
+  "Backend Developer",
+  "Cybersecurity Engineer",
+  "Network Security Engineer",
+  "AI Engineer",
+  "IT Security Analyst",
+];
+
+export const DEFAULT_TARGET_LOCATIONS = ["Gothenburg, Sweden", "Sweden", "Remote"];
