@@ -5,6 +5,7 @@ import type { JobAssistantDB } from "./db";
 import { APPLICATION_STATUSES } from "./types";
 import { analysisSchema } from "./analysis";
 import { cvDocSchema } from "./optimize";
+import { projectIdeaSchema, projectMetaSchema } from "./projects";
 
 export const BACKUP_FORMAT = "job-search-assistant-backup";
 export const BACKUP_VERSION = 1;
@@ -66,9 +67,19 @@ const backupSchema = z.object({
       id: z.string().max(100),
       jobId: z.string().max(100).optional(),
       title: z.string().max(300),
+      batchId: z.string().max(100).optional(),
       status: z.enum(["suggested", "approved", "generated", "committed"]),
+      // Added in Phase 5; optional so older backups still restore.
+      idea: projectIdeaSchema.optional(),
+      files: z
+        .array(z.object({ path: z.string().max(200), content: z.string().max(300_000) }))
+        .max(80)
+        .optional(),
+      meta: projectMetaSchema.optional(),
+      acceptedIssues: z.array(z.string().max(1000)).max(200).optional(),
       repoUrl: z.string().max(2000).optional(),
       createdAt: iso,
+      updatedAt: iso.optional(),
     }),
   ),
   // Added in Phase 3; optional so older backups still restore.

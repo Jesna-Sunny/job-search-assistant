@@ -9,6 +9,7 @@ import {
   Check,
   ClipboardCopy,
   ExternalLink,
+  FolderGit2,
   Loader2,
   Plus,
   RotateCcw,
@@ -434,6 +435,11 @@ function Results({ job, analysis, cv, skills }: { job: Job; analysis: JobAnalysi
           <Section title="Missing keywords"><Chips items={v.missingKeywords} tone="warning" /></Section>
           <Section title="Missing qualifications"><BulletList items={v.missingQualifications} /></Section>
         </div>
+        {v.missingTechnicalSkills.length > 0 && (
+          <Link href={`/projects?job=${job.id}`} className={buttonClass("secondary", "mt-5")}>
+            <FolderGit2 className="size-4" /> Build a portfolio project for these gaps
+          </Link>
+        )}
       </Card>
 
       <Card>

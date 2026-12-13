@@ -22,7 +22,7 @@ Shown with a made-up test CV.
 | 2 | Job search (LinkedIn links, JobTech API) & job capture (paste + Chrome extension) | ✅ Done |
 | 3 | AI job analysis & CV gap analysis (free copy-paste mode) | ✅ Done |
 | 4 | CV optimization, match scores, PDF/DOCX export | Done |
-| 5 | Portfolio project generator | Planned |
+| 5 | Portfolio project generator | Done |
 | 6 | GitHub integration (approve every commit) | Planned |
 | 7 | Application tracker & final review | Planned |
 | 8 | Testing & Vercel deployment | Planned |

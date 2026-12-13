@@ -30,6 +30,7 @@ export class JobAssistantDB extends Dexie {
       settings: "id",
     });
     this.version(2).stores({ analyses: "id, jobId, createdAt" });
+    this.version(3).stores({ projects: "id, jobId, status, batchId, createdAt" });
   }
 }
 

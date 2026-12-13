@@ -79,13 +79,33 @@ export interface ConfirmedSkill {
   addedAt: string;
 }
 
+export interface ProjectIdeaData {
+  title: string;
+  summary: string;
+  skills: string[];
+  stack: string[];
+  features: string[];
+  why: string;
+  difficulty: "beginner" | "intermediate" | "advanced";
+  estimated_days: number;
+}
+
 export interface Project {
   id: string;
   jobId?: string;
+  /** Ideas suggested together share a batch; the others are discarded on approval. */
+  batchId?: string;
   title: string;
+  /** suggested = an idea; approved = chosen, code not yet generated; generated = code saved; committed = pushed (Phase 6). */
   status: "suggested" | "approved" | "generated" | "committed";
+  idea?: ProjectIdeaData;
+  files?: { path: string; content: string }[];
+  meta?: { summary: string; run_command: string; test_command: string; cv_bullets: string[] };
+  /** Check results the user confirmed as fine (for example a harmless example password). */
+  acceptedIssues?: string[];
   repoUrl?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface Settings {
