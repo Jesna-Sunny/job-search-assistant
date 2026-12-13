@@ -316,7 +316,7 @@ function ChangeRow({ change, client, repo }: { change: FileChange; client: GitHu
           ) : !diff ? (
             <p className="p-3 text-sm text-muted">{remote === null ? "Loading…" : "Too large to show the differences."}</p>
           ) : (
-            <pre className="max-h-80 overflow-auto p-2 font-mono text-xs leading-relaxed">
+            <pre tabIndex={0} aria-label={`Changes in ${change.path}`} className="max-h-80 overflow-auto p-2 font-mono text-xs leading-relaxed">
               {diff.map((l, i) => (
                 <div
                   key={i}

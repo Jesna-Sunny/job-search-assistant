@@ -261,7 +261,7 @@ function ExtractedTextCard({ cv }: { cv: OriginalCV }) {
           aria-label="CV text"
         />
       ) : (
-        <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-surface-2 p-4 font-mono text-[13px] leading-relaxed">
+        <pre tabIndex={0} aria-label="Extracted CV text" className="max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-surface-2 p-4 font-mono text-[13px] leading-relaxed">
           {cv.text}
         </pre>
       )}

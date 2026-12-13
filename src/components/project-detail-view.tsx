@@ -491,7 +491,7 @@ function Workbench({
                   </div>
                 </>
               ) : (
-                <pre className="max-h-[28rem] overflow-auto rounded-xl border border-border bg-surface-2 p-3 font-mono text-xs leading-relaxed">
+                <pre tabIndex={0} aria-label={`Contents of ${current.path}`} className="max-h-[28rem] overflow-auto rounded-xl border border-border bg-surface-2 p-3 font-mono text-xs leading-relaxed">
                   {current.content.split("\n").map((line, i) => (
                     <div key={i} className="flex">
                       <span className="mr-3 w-8 shrink-0 select-none text-right text-muted">{i + 1}</span>

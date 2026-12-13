@@ -25,7 +25,7 @@ Shown with a made-up test CV.
 | 5 | Portfolio project generator | Done |
 | 6 | GitHub integration (approve every commit) | Done |
 | 7 | Application tracker & final review | Done |
-| 8 | Testing & Vercel deployment | Planned |
+| 8 | Testing & Vercel deployment | Tested; not deployed yet |
 
 ## Chrome extension
 
@@ -39,6 +39,19 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+## Deploy (free, Vercel Hobby plan)
+
+The app needs no environment variables, database or API keys. Everything is stored in
+the visitor's browser.
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub (the Hobby plan is free for personal use).
+2. **Add New → Project**, import this repository, keep the detected Next.js settings, click **Deploy**.
+3. Open the `https://<project>.vercel.app` URL. Data saved on `localhost` doesn't move
+   automatically: use **Settings → Download backup** locally and restore it on the live site.
+4. In the Chrome extension's settings, change the app URL to the live address.
+
+Every push to `main` then redeploys automatically. Search engines are asked not to index the site.
 
 ## Scripts
 
