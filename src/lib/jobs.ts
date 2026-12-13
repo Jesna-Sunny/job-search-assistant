@@ -65,6 +65,7 @@ export async function saveJob(
     notes: "",
     createdAt: now,
     updatedAt: now,
+    statusHistory: [{ status: "Saved", at: now }],
   };
   await db.jobs.put(job);
   return { ok: true, id: job.id, duplicate: false };
@@ -76,13 +77,28 @@ export async function setJobStatus(
   db: JobAssistantDB = getDb(),
 ): Promise<void> {
   const job = await db.jobs.get(id);
-  if (!job) return;
+  if (!job || job.status === status) return;
   const now = new Date().toISOString();
   await db.jobs.update(id, {
     status,
     updatedAt: now,
+    statusHistory: [...(job.statusHistory ?? []), { status, at: now }],
     ...(status === "Applied" && !job.appliedAt ? { appliedAt: now } : {}),
   });
+}
+
+/**
+ * Moves a job forward automatically (for example Saved → Analyzing after an analysis),
+ * but only from the listed earlier statuses, so a status the user set is never overwritten.
+ */
+export async function advanceJobStatus(
+  id: string,
+  from: ApplicationStatus[],
+  to: ApplicationStatus,
+  db: JobAssistantDB = getDb(),
+): Promise<void> {
+  const job = await db.jobs.get(id);
+  if (job && from.includes(job.status)) await setJobStatus(id, to, db);
 }
 
 export async function deleteJob(id: string, db: JobAssistantDB = getDb()): Promise<void> {

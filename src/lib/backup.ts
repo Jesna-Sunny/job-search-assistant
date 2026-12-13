@@ -27,6 +27,7 @@ const jobSchema = z.object({
   createdAt: iso,
   updatedAt: iso,
   appliedAt: iso.optional(),
+  statusHistory: z.array(z.object({ status: z.enum(APPLICATION_STATUSES), at: iso })).max(500).optional(),
 });
 
 const backupSchema = z.object({

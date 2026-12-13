@@ -38,6 +38,8 @@ export interface Job {
   createdAt: string; // ISO
   updatedAt: string; // ISO
   appliedAt?: string; // ISO, set when status first becomes "Applied"
+  /** Every status change with its date, oldest first. */
+  statusHistory?: { status: ApplicationStatus; at: string }[];
 }
 
 /** The original CV the user uploaded. Never modified after upload except by an explicit re-upload. */

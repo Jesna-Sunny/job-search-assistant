@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { getDb } from "@/lib/db";
+import { advanceJobStatus } from "@/lib/jobs";
 import type { VerifiedAnalysis } from "@/lib/analysis";
 import {
   buildOptimizePrompt,
@@ -27,7 +28,6 @@ import {
   isEditablePath,
   parseOptimizeAnswer,
   removeAt,
-  safeFileName,
   type CvDoc,
   type Issue,
   type OptimizeAnswer,
@@ -38,15 +38,7 @@ import type { CVVersion, Job, OriginalCV } from "@/lib/types";
 import { Badge, Button, buttonClass, Card, CardTitle } from "./ui";
 import { ScoreCard } from "./score-card";
 import { CvPreview } from "./cv-preview";
-
-function download(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+import { downloadCv } from "@/lib/export/download";
 
 export function OptimizeSection({
   job,
@@ -297,10 +289,7 @@ function Review({
     const now = new Date().toISOString();
     await db.transaction("rw", db.cvVersions, db.jobs, async () => {
       await db.cvVersions.put({ id: crypto.randomUUID(), jobId: job.id, kind: "optimized", content: text, doc, changes: answer.changes, createdAt: now });
-      const current = await db.jobs.get(job.id);
-      if (current && (current.status === "Saved" || current.status === "Analyzing")) {
-        await db.jobs.update(job.id, { status: "CV Optimized", updatedAt: now });
-      }
+      await advanceJobStatus(job.id, ["Saved", "Analyzing"], "CV Optimized", db);
     });
     setSaving(false);
     onSaved();
@@ -455,24 +444,10 @@ function VersionView({
 }) {
   const optimizedScore = useMemo(() => scoreCv(analysis.requirements, analysis.checks, version.content), [analysis, version.content]);
   const [busy, setBusy] = useState<"pdf" | "docx" | null>(null);
-  const base = `${safeFileName(version.doc.name || "CV")}_${safeFileName(job.company)}_${safeFileName(job.title)}`;
-  const title = `${version.doc.name} – CV – ${job.title}`;
-
-  async function pdf() {
-    setBusy("pdf");
+  async function exportAs(kind: "pdf" | "docx") {
+    setBusy(kind);
     try {
-      const { cvToPdf } = await import("@/lib/export/pdf");
-      const bytes = await cvToPdf(version.doc, title);
-      download(new Blob([bytes as BlobPart], { type: "application/pdf" }), `${base}.pdf`);
-    } finally {
-      setBusy(null);
-    }
-  }
-  async function docx() {
-    setBusy("docx");
-    try {
-      const { cvToDocxBlob } = await import("@/lib/export/docx");
-      download(await cvToDocxBlob(version.doc, title), `${base}.docx`);
+      await downloadCv(version.doc, job, kind);
     } finally {
       setBusy(null);
     }
@@ -501,10 +476,10 @@ function VersionView({
             <Badge tone="success">Original unchanged</Badge>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={pdf} disabled={!!busy}>
+            <Button onClick={() => exportAs("pdf")} disabled={!!busy}>
               {busy === "pdf" ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} PDF
             </Button>
-            <Button variant="secondary" onClick={docx} disabled={!!busy}>
+            <Button variant="secondary" onClick={() => exportAs("docx")} disabled={!!busy}>
               {busy === "docx" ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} DOCX
             </Button>
             <Button variant="ghost" onClick={onNew}>

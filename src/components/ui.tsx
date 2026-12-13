@@ -81,7 +81,8 @@ export function StatCard({
   icon: Icon,
 }: {
   label: string;
-  value: number | null;
+  /** null or undefined (still loading) show a dash. */
+  value: number | string | null | undefined;
   icon: LucideIcon;
 }) {
   return (
@@ -93,7 +94,7 @@ export function StatCard({
         </span>
       </div>
       <div className="mt-3 text-2xl font-semibold tabular-nums sm:text-3xl">
-        {value === null ? <span className="text-muted">–</span> : value}
+        {value === null || value === undefined ? <span className="text-muted">–</span> : value}
       </div>
     </div>
   );

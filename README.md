@@ -24,7 +24,7 @@ Shown with a made-up test CV.
 | 4 | CV optimization, match scores, PDF/DOCX export | Done |
 | 5 | Portfolio project generator | Done |
 | 6 | GitHub integration (approve every commit) | Done |
-| 7 | Application tracker & final review | Planned |
+| 7 | Application tracker & final review | Done |
 | 8 | Testing & Vercel deployment | Planned |
 
 ## Chrome extension

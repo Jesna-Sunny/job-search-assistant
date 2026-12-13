@@ -6,6 +6,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowLeft, Check, Clock, FolderGit2, Lightbulb, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { getDb } from "@/lib/db";
+import { advanceJobStatus } from "@/lib/jobs";
 import { verifyAnalysis } from "@/lib/analysis";
 import { buildIdeasPrompt, gapSkills, parseIdeasAnswer } from "@/lib/projects";
 import type { Job, OriginalCV, Project } from "@/lib/types";
@@ -206,10 +207,7 @@ function IdeasWorkspace({ job, cv, skills }: { job: Job; cv: OriginalCV; skills:
       await db.projects.update(p.id, { status: "approved", updatedAt: now });
       // The other ideas of this batch are no longer needed.
       await db.projects.where("jobId").equals(job.id).filter((x) => x.status === "suggested").delete();
-      const current = await db.jobs.get(job.id);
-      if (current && ["Saved", "Analyzing", "CV Optimized"].includes(current.status)) {
-        await db.jobs.update(job.id, { status: "Project In Progress", updatedAt: now });
-      }
+      await advanceJobStatus(job.id, ["Saved", "Analyzing", "CV Optimized"], "Project In Progress", db);
     });
     router.push(`/projects/view?id=${p.id}`);
   }

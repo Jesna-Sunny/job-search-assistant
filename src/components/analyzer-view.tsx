@@ -19,6 +19,7 @@ import {
 import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { getDb } from "@/lib/db";
+import { advanceJobStatus } from "@/lib/jobs";
 import {
   buildAnalysisPrompt,
   parseAnalysisAnswer,
@@ -206,10 +207,7 @@ function Steps({
       };
       await db.transaction("rw", db.analyses, db.jobs, async () => {
         await db.analyses.put(record);
-        const current = await db.jobs.get(job.id);
-        if (current?.status === "Saved") {
-          await db.jobs.update(job.id, { status: "Analyzing", updatedAt: record.createdAt });
-        }
+        await advanceJobStatus(job.id, ["Saved"], "Analyzing", db);
       });
       setAnswer("");
       onDone();
