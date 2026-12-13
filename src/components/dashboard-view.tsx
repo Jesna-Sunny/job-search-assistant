@@ -69,8 +69,8 @@ export function DashboardView() {
         <ol className="grid gap-2 sm:grid-cols-2">
           {STEPS.map((s, i) => {
             const done =
-              i === 0 ? hasCv : i <= 2 ? (stats?.jobsDiscovered ?? 0) > 0 : i === 3 ? analyzed > 0 : false;
-            const available = s.phase <= 3;
+              i === 0 ? hasCv : i <= 2 ? (stats?.jobsDiscovered ?? 0) > 0 : i === 3 ? analyzed > 0 : i === 4 ? (stats?.cvsOptimized ?? 0) > 0 : false;
+            const available = s.phase <= 4;
             return (
               <li key={s.label}>
                 <Link

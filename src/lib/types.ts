@@ -56,7 +56,10 @@ export interface CVVersion {
   id: string;
   jobId: string;
   kind: "optimized";
-  content: string; // markdown-ish plain text
+  content: string; // plain-text rendering, used for scoring
+  /** Structured CV used for PDF/DOCX export (Phase 4+). */
+  doc?: import("./optimize").CvDoc;
+  changes?: { what: string; why: string }[];
   createdAt: string;
 }
 

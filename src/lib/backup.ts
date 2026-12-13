@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { JobAssistantDB } from "./db";
 import { APPLICATION_STATUSES } from "./types";
 import { analysisSchema } from "./analysis";
+import { cvDocSchema } from "./optimize";
 
 export const BACKUP_FORMAT = "job-search-assistant-backup";
 export const BACKUP_VERSION = 1;
@@ -55,6 +56,8 @@ const backupSchema = z.object({
       jobId: z.string().max(100),
       kind: z.literal("optimized"),
       content: z.string().max(200_000),
+      doc: cvDocSchema.optional(),
+      changes: z.array(z.object({ what: z.string().max(500), why: z.string().max(500) })).max(30).optional(),
       createdAt: iso,
     }),
   ),

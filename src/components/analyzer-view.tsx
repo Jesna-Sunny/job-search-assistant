@@ -27,6 +27,7 @@ import {
 import { findSkillDef } from "@/lib/skills";
 import type { Job, JobAnalysis, OriginalCV } from "@/lib/types";
 import { Badge, Button, buttonClass, Card, CardTitle, PageHeader } from "./ui";
+import { OptimizeSection } from "./optimize-section";
 
 export function AnalyzerView() {
   const jobId = useSearchParams().get("job");
@@ -140,7 +141,7 @@ function Workspace({ job, cv, skills }: { job: Job; cv: OriginalCV; skills: stri
       {showSteps && (
         <Steps job={job} cv={cv} skills={skills} onDone={() => setRedo(false)} onCancel={latest.analysis ? () => setRedo(false) : undefined} />
       )}
-      {latest?.analysis && !redo && <Results analysis={latest.analysis} cv={cv} skills={skills} />}
+      {latest?.analysis && !redo && <Results job={job} analysis={latest.analysis} cv={cv} skills={skills} />}
     </>
   );
 }
@@ -321,7 +322,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
-function Results({ analysis, cv, skills }: { analysis: JobAnalysis; cv: OriginalCV; skills: string[] }) {
+function Results({ job, analysis, cv, skills }: { job: Job; analysis: JobAnalysis; cv: OriginalCV; skills: string[] }) {
   const v: VerifiedAnalysis = useMemo(() => verifyAnalysis(analysis.data, cv.text, skills), [analysis, cv.text, skills]);
   const r = v.requirements;
   const stale = analysis.cvText !== cv.text;
@@ -342,6 +343,12 @@ function Results({ analysis, cv, skills }: { analysis: JobAnalysis; cv: Original
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           Your CV changed after this analysis. Click &quot;Analyze again&quot; for up-to-date results.
         </p>
+      )}
+
+      {!stale && (
+        <a href="#optimize" className={buttonClass("primary", "self-start")}>
+          <Sparkles className="size-4" /> Match score and OPTIMIZE MY CV
+        </a>
       )}
 
       <Card>
@@ -462,10 +469,17 @@ function Results({ analysis, cv, skills }: { analysis: JobAnalysis; cv: Original
         </Card>
       </div>
 
-      <p className="text-xs text-muted">
-        Analyzed {new Date(analysis.createdAt).toLocaleString()}. CV optimization and the match
-        score out of 100 arrive in Phase 4.
-      </p>
+      <p className="text-xs text-muted">Analyzed {new Date(analysis.createdAt).toLocaleString()}.</p>
+
+      {stale ? (
+        <Card>
+          <p className="text-sm text-muted">
+            Analyze the job again with your current CV to see the match score and optimize your CV.
+          </p>
+        </Card>
+      ) : (
+        <OptimizeSection job={job} cv={cv} skills={skills} analysis={v} />
+      )}
     </div>
   );
 }

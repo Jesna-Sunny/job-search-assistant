@@ -32,6 +32,10 @@ const answer: AnalysisData = {
     ],
     missing_achievements: ["Measurable results"], improvement_opportunities: ["Add a GitHub link"],
   },
+  requirement_checks: [
+    { requirement: "Degree in CS", type: "education", status: "met", evidence: "MSc Network Forensics" },
+    { requirement: "2 years experience", type: "experience", status: "met", evidence: "2 years at Google" }, // invented
+  ],
 };
 
 describe("buildAnalysisPrompt", () => {
@@ -84,6 +88,13 @@ describe("verifyAnalysis", () => {
   });
   it("flags weak-description quotes that aren't in the CV", () => {
     expect(v.weakDescriptions.map((w) => w.found)).toEqual([true, false]);
+  });
+});
+
+describe("requirement checks", () => {
+  it("keeps verified checks and downgrades ones whose quote isn't in the CV", () => {
+    const v = verifyAnalysis(answer, cv, []);
+    expect(v.checks.map((c) => [c.effectiveStatus, c.evidenceFound])).toEqual([["met", true], ["not_met", false]]);
   });
 });
 
