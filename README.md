@@ -6,6 +6,14 @@ tailor your CV, build portfolio projects, and track applications.
 **Free by design.** No paid APIs. AI steps use a copy-paste workflow with your normal
 Claude chat (claude.ai). All data is stored locally in your browser (IndexedDB).
 
+## Screenshots
+
+Shown with a made-up test CV.
+
+| Dashboard (dark) | My CV (light) | Mobile menu |
+|---|---|---|
+| ![Dashboard](docs/screenshots/dash-dark.png) | ![My CV](docs/screenshots/cv-light.png) | ![Mobile menu](docs/screenshots/mobile-menu.png) |
+
 ## Status
 
 | Phase | Feature | Status |
