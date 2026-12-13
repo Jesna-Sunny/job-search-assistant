@@ -78,6 +78,16 @@ const backupSchema = z.object({
       meta: projectMetaSchema.optional(),
       acceptedIssues: z.array(z.string().max(1000)).max(200).optional(),
       repoUrl: z.string().max(2000).optional(),
+      github: z
+        .object({
+          owner: z.string().max(100),
+          repo: z.string().max(100),
+          branch: z.string().max(100),
+          lastCommitSha: z.string().max(64),
+          lastCommitUrl: z.string().max(500),
+          pushedAt: iso,
+        })
+        .optional(),
       createdAt: iso,
       updatedAt: iso.optional(),
     }),

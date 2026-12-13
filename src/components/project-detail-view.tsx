@@ -37,6 +37,7 @@ import { findSkillDef } from "@/lib/skills";
 import type { Job, Project } from "@/lib/types";
 import { Badge, Button, Card, CardTitle, PageHeader } from "./ui";
 import { PromptSteps } from "./prompt-steps";
+import { PublishCard } from "./publish-card";
 
 export function ProjectDetailView() {
   const id = useSearchParams().get("id") ?? "";
@@ -160,6 +161,11 @@ function Detail({ project, job, skills }: { project: Project; job?: Job; skills:
           skills={skills}
           initial={{ files: project.files!, meta: project.meta!, accepted: project.acceptedIssues ?? [] }}
         />
+      )}
+      {hasFiles && !draft && !regenerate && (
+        <div className="mt-6">
+          <PublishCard project={project} job={job} />
+        </div>
       )}
     </>
   );

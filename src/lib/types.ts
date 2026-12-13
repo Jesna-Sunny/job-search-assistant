@@ -104,6 +104,8 @@ export interface Project {
   /** Check results the user confirmed as fine (for example a harmless example password). */
   acceptedIssues?: string[];
   repoUrl?: string;
+  /** Where the project was last pushed (Phase 6). */
+  github?: { owner: string; repo: string; branch: string; lastCommitSha: string; lastCommitUrl: string; pushedAt: string };
   createdAt: string;
   updatedAt?: string;
 }

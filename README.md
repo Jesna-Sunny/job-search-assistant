@@ -23,7 +23,7 @@ Shown with a made-up test CV.
 | 3 | AI job analysis & CV gap analysis (free copy-paste mode) | ✅ Done |
 | 4 | CV optimization, match scores, PDF/DOCX export | Done |
 | 5 | Portfolio project generator | Done |
-| 6 | GitHub integration (approve every commit) | Planned |
+| 6 | GitHub integration (approve every commit) | Done |
 | 7 | Application tracker & final review | Planned |
 | 8 | Testing & Vercel deployment | Planned |
 
@@ -53,6 +53,12 @@ Open http://localhost:3000.
 - Your CV is parsed inside the browser (pdf.js / mammoth) and never sent to a server.
 - Data lives only in this browser on this device. Use **Settings → Download backup**
   regularly; the backup file contains your CV, so keep it private.
+- GitHub: use a fine-grained token limited to your portfolio repositories with only
+  "Contents: Read and write". The token goes from your browser straight to
+  api.github.com, is kept only for the browser tab (unless you tick "Remember"),
+  and is never included in backups. Every push needs your review and approval;
+  the app never deletes files on GitHub and never force-pushes.
+- A Content Security Policy only lets the page connect to this app and api.github.com.
 
 ## Tech
 
