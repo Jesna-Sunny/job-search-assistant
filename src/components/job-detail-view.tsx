@@ -159,10 +159,9 @@ function JobDetail({ job }: { job: Job }) {
                 Upload your CV
               </Link>
             )}
-            <div className="mt-5 rounded-xl border border-dashed border-border p-3 text-xs text-muted">
-              <Sparkles className="mb-1 size-4 text-accent" />
-              Full AI analysis and the CV match score out of 100 arrive in Phases 3 and 4.
-            </div>
+            <Link href={`/analyzer?job=${job.id}`} className={buttonClass("primary", "mt-5 w-full")}>
+              <Sparkles className="size-4" /> Analyze with AI
+            </Link>
           </Card>
 
           <Card>

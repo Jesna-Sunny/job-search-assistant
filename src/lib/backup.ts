@@ -3,6 +3,7 @@
 import { z } from "zod";
 import type { JobAssistantDB } from "./db";
 import { APPLICATION_STATUSES } from "./types";
+import { analysisSchema } from "./analysis";
 
 export const BACKUP_FORMAT = "job-search-assistant-backup";
 export const BACKUP_VERSION = 1;
@@ -67,6 +68,19 @@ const backupSchema = z.object({
       createdAt: iso,
     }),
   ),
+  // Added in Phase 3; optional so older backups still restore.
+  analyses: z
+    .array(
+      z.object({
+        id: z.string().max(100),
+        jobId: z.string().max(100),
+        data: analysisSchema,
+        cvText: z.string().max(200_000),
+        createdAt: iso,
+      }),
+    )
+    .optional()
+    .default([]),
   settings: z
     .object({
       name: z.string().max(200),
@@ -117,6 +131,7 @@ export async function exportBackup(db: JobAssistantDB): Promise<Backup> {
     jobs: await db.jobs.toArray(),
     cvVersions: await db.cvVersions.toArray(),
     projects: await db.projects.toArray(),
+    analyses: await db.analyses.toArray(),
     settings: settings
       ? {
           name: settings.name,
@@ -147,9 +162,10 @@ export function parseBackup(json: string): ParseResult {
 export async function restoreBackup(db: JobAssistantDB, b: Backup): Promise<void> {
   await db.transaction(
     "rw",
-    [db.originalCv, db.skills, db.jobs, db.cvVersions, db.projects, db.settings],
+    [db.originalCv, db.skills, db.jobs, db.cvVersions, db.projects, db.settings, db.analyses],
     async () => {
       await Promise.all([
+        db.analyses.clear(),
         db.originalCv.clear(),
         db.skills.clear(),
         db.jobs.clear(),
@@ -169,6 +185,7 @@ export async function restoreBackup(db: JobAssistantDB, b: Backup): Promise<void
       await db.jobs.bulkPut(b.jobs);
       await db.cvVersions.bulkPut(b.cvVersions);
       await db.projects.bulkPut(b.projects);
+      await db.analyses.bulkPut(b.analyses);
       if (b.settings) await db.settings.put({ id: "settings", ...b.settings });
     },
   );
@@ -177,7 +194,7 @@ export async function restoreBackup(db: JobAssistantDB, b: Backup): Promise<void
 export async function deleteAllData(db: JobAssistantDB): Promise<void> {
   await db.transaction(
     "rw",
-    [db.originalCv, db.skills, db.jobs, db.cvVersions, db.projects, db.settings],
+    [db.originalCv, db.skills, db.jobs, db.cvVersions, db.projects, db.settings, db.analyses],
     async () => {
       await Promise.all(db.tables.map((t) => t.clear()));
     },

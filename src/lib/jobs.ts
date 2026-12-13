@@ -86,8 +86,9 @@ export async function setJobStatus(
 }
 
 export async function deleteJob(id: string, db: JobAssistantDB = getDb()): Promise<void> {
-  await db.transaction("rw", [db.jobs, db.cvVersions, db.projects], async () => {
+  await db.transaction("rw", [db.jobs, db.cvVersions, db.projects, db.analyses], async () => {
     await db.jobs.delete(id);
+    await db.analyses.where("jobId").equals(id).delete();
     await db.cvVersions.where("jobId").equals(id).delete();
     await db.projects.where("jobId").equals(id).modify({ jobId: undefined });
   });

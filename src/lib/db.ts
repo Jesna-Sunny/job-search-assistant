@@ -3,6 +3,7 @@ import type {
   ConfirmedSkill,
   CVVersion,
   Job,
+  JobAnalysis,
   OriginalCV,
   Project,
   Settings,
@@ -16,6 +17,7 @@ export class JobAssistantDB extends Dexie {
   skills!: EntityTable<ConfirmedSkill, "name">;
   projects!: EntityTable<Project, "id">;
   settings!: EntityTable<Settings, "id">;
+  analyses!: EntityTable<JobAnalysis, "id">;
 
   constructor(name = "job-search-assistant") {
     super(name);
@@ -27,6 +29,7 @@ export class JobAssistantDB extends Dexie {
       projects: "id, jobId, status",
       settings: "id",
     });
+    this.version(2).stores({ analyses: "id, jobId, createdAt" });
   }
 }
 

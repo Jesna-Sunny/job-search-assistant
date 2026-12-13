@@ -60,6 +60,16 @@ export interface CVVersion {
   createdAt: string;
 }
 
+/** A Claude answer pasted back into the app, validated against the schema in analysis.ts. */
+export interface JobAnalysis {
+  id: string;
+  jobId: string;
+  data: import("./analysis").AnalysisData;
+  /** CV text the analysis was checked against, so stale analyses can be flagged. */
+  cvText: string;
+  createdAt: string;
+}
+
 export interface ConfirmedSkill {
   name: string; // primary key, canonical display name
   source: "cv" | "user"; // detected in CV, or confirmed manually by the user
