@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <span class="logo">JA</span>
+    <strong>Capture this job</strong>
+  </header>
+
+  <section id="preview" hidden>
+    <p class="label">Title</p><p id="p-title" class="value"></p>
+    <p class="label">Company</p><p id="p-company" class="value"></p>
+    <p class="label">Location</p><p id="p-location" class="value"></p>
+    <p class="label">Description</p><p id="p-desc" class="value muted"></p>
+    <p id="p-method" class="hint"></p>
+    <button id="send" class="primary">Send to Job Assistant</button>
+    <p class="hint">Opens your app with the form filled in. Nothing is saved until you press Save there.</p>
+  </section>
+
+  <p id="status" class="hint">Reading this page…</p>
+
+  <details>
+    <summary>App address</summary>
+    <form id="settings">
+      <input id="app-url" type="url" placeholder="https://your-app.vercel.app" required />
+      <button type="submit">Save</button>
+    </form>
+    <p class="hint">Use http://localhost:3000 while running the app on your computer.</p>
+  </details>
+
+  <script src="extract.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 import { ExternalLink } from "lucide-react";
-import { buttonClass, ComingInPhase, PageHeader } from "@/components/ui";
+import { buttonClass, PageHeader } from "@/components/ui";
+import { FindJobsView } from "@/components/find-jobs-view";
+import { LINKEDIN_JOBS_HOME } from "@/lib/linkedin";
 
 export const metadata = { title: "Find Jobs" };
 
@@ -8,10 +10,10 @@ export default function FindJobsPage() {
     <>
       <PageHeader
         title="Find Jobs"
-        description="Search LinkedIn yourself, then bring the jobs you like into the app."
+        description="Search LinkedIn yourself, or browse real Swedish job ads, then save the ones you like."
         actions={
           <a
-            href="https://www.linkedin.com/jobs/"
+            href={LINKEDIN_JOBS_HOME}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonClass("primary")}
@@ -20,16 +22,7 @@ export default function FindJobsPage() {
           </a>
         }
       />
-      <ComingInPhase
-        phase={2}
-        title="Job search dashboard"
-        points={[
-          "One-click LinkedIn searches for each of your target titles and locations, with filters for entry level, internships and remote work.",
-          "Real Swedish job listings from the free, official JobTech (Arbetsförmedlingen) API, with Gothenburg first.",
-          "Edit your titles and locations in Settings.",
-        ]}
-        link={{ href: "/settings", label: "Edit search targets" }}
-      />
+      <FindJobsView />
     </>
   );
 }

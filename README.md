@@ -11,13 +11,17 @@ Claude chat (claude.ai). All data is stored locally in your browser (IndexedDB).
 | Phase | Feature | Status |
 |---|---|---|
 | 1 | Dashboard, CV upload & parsing, confirmed skills, theme, backup/restore | ✅ Done |
-| 2 | Job search (LinkedIn links, JobTech API) & job capture (paste + Chrome extension) | Planned |
+| 2 | Job search (LinkedIn links, JobTech API) & job capture (paste + Chrome extension) | ✅ Done |
 | 3 | AI job analysis & CV gap analysis | Planned |
 | 4 | CV optimization, match scores, PDF/DOCX export | Planned |
 | 5 | Portfolio project generator | Planned |
 | 6 | GitHub integration (approve every commit) | Planned |
 | 7 | Application tracker & final review | Planned |
 | 8 | Testing & Vercel deployment | Planned |
+
+## Chrome extension
+
+See [`extension/README.md`](extension/README.md) to install it (free, no Chrome Web Store).
 
 ## Run locally
 
